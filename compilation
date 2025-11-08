@@ -1,0 +1,1420 @@
+\documentclass[11pt,parskip,toc=bibliography,toc=listof]{scrartcl} 	% document class with options
+
+\usepackage[left=2.5cm, %
+			right=3cm, %
+			top=3cm, %
+			bottom=2.5cm]{geometry} % define margins
+
+\usepackage[utf8]{inputenc} % UTF8 input encoding
+\usepackage[ngerman]{babel}  % hyphenation
+\usepackage[T1]{fontenc} % some local settings - default package
+\usepackage{lmodern}
+\usepackage{microtype} % nice text formatting
+
+\usepackage{amsmath} % math symbols
+\usepackage{amssymb} % also math
+\usepackage{lipsum} % blind text - for testing purposes
+
+\setlength{\parskip}{2ex} % skip before each paragraph
+
+\addtokomafont{sectioning}{\rmfamily}  % serif font for headings
+
+\usepackage{graphicx} 			   % for inclusion of graphics
+
+\usepackage[font=small,labelfont=bf]{caption} % set options for float captions
+
+\usepackage{booktabs} % for nice table rules
+\renewcommand{\arraystretch}{1.1} % enlarge row height in tables
+
+\usepackage[hidelinks]{hyperref} % create links for each reference in text
+
+\usepackage{siunitx}
+\sisetup{locale = DE}
+\usepackage{multirow}
+
+%---------- Title page -------
+\title{ Versuchsprotokoll\\
+        Versuch N07\\
+        Vierpole}
+\author{}
+\date{}
+%-----------------------------
+
+
+
+%------------ Define head line ----------------
+\usepackage[headsepline,nouppercase,footsepline]{scrlayer-scrpage}  % head and foot lines
+%\clearscrheadfoot
+\pagestyle{scrheadings}
+\automark[section]{section}
+\setheadsepline{0.5pt}
+\setlength{\headheight}{1.5\baselineskip}
+\cfoot[\pagemark]{}
+\ohead[]{\pagemark}
+\ihead{Institut für Medizintechnik\\ der Otto-von-Guericke-Universität}
+%----------------------------------------------
+
+
+%---------tikz-----
+
+\usepackage{tikz} % the default package for drawing in latex
+\usetikzlibrary{circuits.ee.IEC}
+\usepackage{pgfplots} % plotting packacke derived from tikz
+\newcommand{\numpi}{3.141592654}
+\definecolor{PlotBlue}{RGB}{57,106,177} % define a custom color in terms of RGB code
+\definecolor{PlotOrange}{RGB}{218,124,48}
+\usepackage[europeanresistors,americaninductors]{circuitikz} % draw circuits using tikz
+\pgfplotsset{/pgf/number format/.cd,use comma,1000 sep={}}
+\pgfplotsset{compat=1.14}
+
+\usetikzlibrary{arrows,arrows.meta,quotes,angles}
+
+%%%%%%%%%%%%%%%%%% Oszi Version1 %%%%%%%%%%%%%%%
+\newif\ifchange
+\tikzoption{change}[true]{\changetrue}
+\tikzset{circuit declare symbol = oszilloscope}
+\tikzset{set oszilloscope graphic = oszilloscope IEC graphic}
+\tikzset{oszilloscope IEC graphic/.style=
+	{draw, line width=1.0pt, transform shape, circuit symbol lines, circuit symbol size = width
+		4 height 4,
+		shape=generic circle IEC, /pgf/generic circle IEC/before
+		background=
+		{
+			%%% Darstellung der Anschlüsse im Symbol %%%%%%%
+			\pgfpathmoveto{\pgfpoint{-1.0pt}{0pt}}
+			\pgfpathlineto{\pgfpoint{-0.6pt}{0pt}}
+			\pgfpathmoveto{\pgfpoint{-0.6pt}{0.3pt}}
+			\pgfpathlineto{\pgfpoint{-0.6pt}{-0.3pt}}
+			
+			\pgfpathmoveto{\pgfpoint{1.0pt}{0pt}}
+			\pgfpathlineto{\pgfpoint{0.6pt}{0pt}}
+			\pgfpathmoveto{\pgfpoint{0.6pt}{0.3pt}}
+			\pgfpathlineto{\pgfpoint{0.6pt}{-0.3pt}}
+			
+			%%% Signalverlauf im Oszi-Symbol %%%%%%
+			\pgfpathmoveto{\pgfpoint{-0.4pt}{-0.3pt}}
+			\pgfpathlineto{\pgfpoint{0.2pt}{0.3pt}}
+			\pgfpathlineto{\pgfpoint{0.2pt}{-0.2pt}}
+			\pgfpathlineto{\pgfpoint{0.4pt}{-0.2pt}}
+			%
+			\pgfusepathqstroke
+			% Beschriftung der Anschlüsse
+			\pgfgettransform\savedtransform
+			\pgftransformshift{\pgfpoint{-1.4pt}{-0.4pt}}
+			\pgftransformresetnontranslations
+			\pgftransformscale{0.075\tikzcircuitssizeunit}
+			\pgftext{Sig.}
+			\pgfsettransform\savedtransform
+			\pgftransformshift{\pgfpoint{1.4pt}{-0.4pt}}
+			\pgftransformresetnontranslations
+			\pgftransformscale{0.075\tikzcircuitssizeunit}
+			\pgftext{Ref.}
+			\pgfsettransform\savedtransform		
+}}}
+%--------------
+
+%%%%%%%%%%%%%%%%%% Relay %%%%%%%%%%%%%%%
+\newif\ifchange
+\tikzoption{change}[true]{\changetrue}
+\tikzset{circuit declare symbol = relay}
+\tikzset{set relay graphic = relay IEC graphic}
+\tikzset{relay IEC graphic/.style=
+	{transform shape, circuit symbol lines,
+		circuit symbol size = width 2.5 height 2.5,
+		draw=none,  %KREIS NICHT ZEICHNEN
+		shape=generic circle IEC, /pgf/generic circle IEC/before
+		background=
+		{
+			%QUERSTRICH
+			\pgfpathmoveto{\pgfpoint{-1pt}{-1.8pt}}
+			\pgfpathlineto{\pgfpoint{1pt}{1.8pt}}
+			%Rechteck
+			%automatisch      
+			\pgfpathrectangle{\pgfpoint{-1pt}{-2pt}}{\pgfpoint{2.0pt}{4.0pt}}
+			\pgfusepathqstroke
+			% Beschriftung der Anschlüsse
+			\pgfgettransform\savedtransform
+			\pgftransformshift{\pgfpoint{-1.4pt}{-0.4pt}}
+			\pgftransformresetnontranslations
+			\pgftransformscale{0.075\tikzcircuitssizeunit}
+			\pgftext{A1}
+			\pgfsettransform\savedtransform
+			\pgftransformshift{\pgfpoint{1.4pt}{-0.4pt}}
+			\pgftransformresetnontranslations
+			\pgftransformscale{0.075\tikzcircuitssizeunit}
+			\pgftext{A2}
+			\pgfsettransform\savedtransform
+			
+}}}
+%--------------
+
+ 
+
+\begin{document}
+
+       \begin{figure}[ht]
+		\centering
+		\includegraphics[width=1.0\textwidth]{Deckblatt.jpg}	
+
+	\end{figure}
+
+	\maketitle
+    
+	\begin{labeling}{Name, Vorname:}
+		\item [Gruppe 3:] 	Ammar Abdalla Hassan, Mohamed \\
+							Kresan, Anton\\
+							Mesentzov, Tymur\\
+                                Köke, Daniela \\
+		\item [Studiengang:] ETIT\\
+		
+	\end{labeling}
+	\newpage
+	\tableofcontents
+    
+	\newpage
+    
+	\section{Versuchseinleitung\label{sec:Vorbetrachtungen}}
+	
+Vierpol ist ein elektrisches Netzwerk mit je zwei Klemmen an seinem Ein- und Ausgang, das zur Übertragung elektrischer Leistung oder elektrischer Signale dient.   
+    
+    In diesem Versuch soll mit Vierpolen gearbeitet werden. Dabei sollen die Vierpol-Parameter verschiedener Schaltungen, die sowohl mit Gleich- als auch mit Wechselströmen gespeist werden, mithilfe der Vierpoltheorie herausgearbeitet werden. In diesem Versuch sollen auch andere Größen gemessen und berechnet werden. Die folgenden Punkte sind die Schwerpunkte, die in diesem Versuch behandelt werden:
+
+    \begin{itemize}
+        \item Vierpolgleichungen, Vierpolparameter und Vierpolmatrizen.
+        \item Berechnung der Vierpolparameter bei bekannter Schaltung des Zweitors.
+        \item Messung der Vierpolparameter von Gleichstrom-Vierpolen mit Hilfe von Spannungs- und Strommessern.
+        \item Messung der Vierpolparameter von Wechselstrom-Vierpolen nach Betrag und Phase.
+        \item Plausibilitätsüberprüfung der a-Parameter.
+        \item Berechnung der Vierpolbetriebsgrößen Spannungsübersetzung, Stromübersetzung, Eingangswiderstand und Ausgangswiderstand aus den Kettenparametern und den Abschlusswiderständen im Gleichstrom- und Wechselstrombetrieb.
+        \item Errechnung von (einfachen) T- und \(\Pi\)-Ersatzschaltungen von (komplizierten) Vierpolen aus den a-Parametern.
+        \item Prinzipielles Übertragungsverhalten der Vierpole Tiefpass, Hochpass,Bandpass und Bandsperre
+    \end{itemize}
+
+\section{Vorbetrachtungen \label{sec:Vorbetrachtung}}
+    
+	\subsection{Grundformeln \label{ssec:Formeln}}
+		
+Abbildung ~\ref{fig:enter-label} zeigt, wie allgemein ein Vierpol aussieht. 
+	
+		\begin{figure} [h!]
+		    \centering
+		    \includegraphics[width=0.5\linewidth]{Vierpole.jpg}
+		    \caption{Vierpol~\cite{wiki:Vierpol}}
+		    \label{fig:enter-label}
+		\end{figure}
+        
+Um den a-Parameter dieses Vierpols zu bestimmen, ist die Verwendung der folgenden Matrix erforderlich:
+
+\begin{equation}
+\begin{bmatrix}
+U_1 \\
+I_1
+\end{bmatrix}
+=
+\begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+\begin{bmatrix}
+U_2 \\
+I_2
+\end{bmatrix}
+\label{eq:1}
+\end{equation}
+      
+Diese Matrix kann dann ausmultipliziert werden, um zwei Gleichungen zu erhalten.
+
+
+\begin{equation} U_1 = a_{11} \cdot U_2 + a_{12} \cdot I_2
+\label{eq:2} 
+\end{equation}
+
+\begin{equation} I_1 = a_{21}\cdot U_2 + a_{22} \cdot I_2
+\label{eq:3} 
+\end{equation}
+
+Um jeden einzelnen Parameter zu ermitteln, werden zwei Fälle betrachtet.
+
+\begin{enumerate}
+    \item \textbf{Fall - Leerlauf am Ausgang: }
+    \newline  Bei einem Leerlauf im Ausgang kann kein Strom im Ausgang fließen, also ist $I_2=0$. Unter dieser Annahme vereinfacht sich die Gleichung~\ref{eq:1} zu:
+    \begin{equation}
+                a_{11}=\frac{U_1}{U_2}\bigg|_{I_2=0}
+                \label{eq:4} 
+\end{equation}
+    Durch die Gleichung~\ref{eq:4} lässt sich $a_{11}$ bestimmt werden.
+\newline
+\newline Die Gleichung ~\ref{eq:4} wird dann in a21 umgewandelt, um den Parameter a21 zu ermitteln. Die Gleichung lautet dann:
+\begin{equation}
+                a_{21}=\frac{I_1}{U_2}\bigg|_{I_2=0}
+                \label{eq:5} 
+\end{equation}
+
+    \item \textbf{Fall - Kurzschluss am Ausgang: }
+   \newline Bei einem Kurzschluss im Ausgang ist $U_2=0$, so dass die Gleichung~\ref{eq:2} dann lautet:
+    \begin{equation}
+                a_{12}=\frac{U_1}{I_2}\bigg|_{U_2=0}
+                \label{eq:6}    
+\end{equation}
+Diese Gleichung wird dann verwendet, um $a_{12}$ zu finden.
+\newline
+\newline Zur Berechnung des Parameters $a_{22}$ wird die Gleichung~\ref{eq:2} unter Verwendung der Annahme vereinfacht und dann in $a_{22}$ umgewandelt. Die Gleichung dann lautet:
+  \begin{equation}
+                a_{22}=\frac{I_1}{I_2}\bigg|_{U_2=0}
+                \label{eq:7}    
+\end{equation}  
+\end{enumerate}
+
+Die obigen Gleichungen werden dann umgewandelt, so dass jeder Parameter in Bezug auf die Widerstände im Falle von Gleichstrom und in Bezug auf die Impedanzen im Falle von Wechselstrom dargestellt wird. 
+
+\textbf{Gleichstromvierpol a-Parameter, $R_E, R_A, g_U$ und $g_I$:}
+\begin{itemize}
+\item Nach Gleichung~\ref{eq:4} ist $a_{11}$ dann gleich:
+
+\begin{equation}
+        a_{11}=\frac{U_1}{U_2} = \frac{U_1}{U_1\cdot \frac{R_3}{R_1 + R_3}} = \frac{R_1 + R_3}{R_3} 
+        ~\label{eq:8}
+\end{equation}
+\item$a_{12}$ wird dann mit dieser Gleichung gefunden, die aus (\ref{eq:6}) hergeleitet wird:
+    \begin{equation}
+        a_{12}=\frac{U_1}{I_2} = \frac{U_1}{\frac{R_3}{R_2 + R_3}\cdot \frac{U_1}{R_1 + R_2||R_3}} = \frac{(R_2 + R_3)\cdot(R_1 + R_2||R_3)}{R_3} =  R_1 + R_2 + \frac{R_1 \cdot R_2}{R_3}
+        ~\label{eq:9}
+\end{equation}     
+\item Aus (\ref{eq:5}) der Gleichung von $a_{21}$ lautet:
+
+\begin{equation}
+        a_{21}=\frac{I_1}{U_2} = \frac{I_1}{R_3 \cdot I_1} = \frac{1}{R_3}
+        ~\label{eq:10}
+\end{equation}
+\item Aus (\ref{eq:6}) lässt sich $a_{22}$ durch dieser Gleichung berechnet werden:
+
+ \begin{equation}
+        a_{22}=\frac{I_1}{I_2} = \frac{I_1}{I_1\cdot \frac{R_3}{R_2 + R_3}} = \frac{R_2 + R_3}{R_3} 
+        ~\label{eq:11}
+\end{equation}
+
+\end{itemize}
+
+Alle a-Parameter können dann in einer Matrix zusammengefasst werden, um die a-Matrix für Gleichstrom zu erhalten:
+
+\begin{equation}
+a = \begin{bmatrix}
+ \frac{R_1 + R_3}{R_3} & \frac{(R_2 + R_3)\cdot(R_1 + R_2||R_3)}{R_3} \\
+\frac{1}{R_3} & \frac{R_2 + R_3}{R_3}
+\end{bmatrix}
+~\label{eq:12}
+\end{equation}
+
+Zusätzlich können aus den Gleichungen (\ref{eq:2} - \ref{eq:3}) Eingangswiderstand, Ausgangswiderstand, Spannungsübersetzung und Stromübersetzung Formeln ermittelt werden. Die Formeln lauten wie folgt:
+
+\begin{itemize}
+    \item Eigangswiderstand ($R_E$):
+    \begin{equation}
+        R_E = \frac{U_1}{I_1} =  \frac{a_{11}\cdot R_L + a_{12}}{a_{21}\cdot R_L + a_{22}} 
+        ~\label{eq:13}
+    \end{equation}
+\end{itemize}
+
+\begin{itemize}
+    \item Ausgangswiderstand ($R_A$):
+    \begin{equation}
+        R_A = \frac{U_2}{I_2} =  \frac{a_{22}\cdot R_L + a_{12}}{a_{22}\cdot R_L + a_{11}} 
+        ~\label{eq:14}
+    \end{equation}
+
+    \item Spannungsübersetzung ($g_U$):
+    \begin{equation}
+        g_U = \frac{U_2}{U_1} = \frac{1}{a_{11} + \frac{a_{12}}{R_L}} 
+        ~\label{eq:15}
+    \end{equation}
+
+    \item Stromübersetzungen ($g_I$):
+     \begin{equation}
+        g_I = \frac{I_2}{I_1} = \frac{1}{a_{22} + a_{21}\cdot R_L}
+        ~\label{eq:16}
+    \end{equation}
+\end{itemize}
+
+\textbf{Wechselstromvierpol a-Parameter, $Z_E, Z_A, g_U$ und $g_I$:}
+
+  
+In diesem Versuch wurde ein L-förmiger Wechselstromvierpol untersucht, wie in Abbildung [\ref{fig:L vierpol}] dargestellt:
+
+\begin{figure}[h!] 
+	\centering 
+	\begin{circuitikz}[circuit ee IEC, scale=1, transform shape] 
+            \draw [short, o-](0,0) to (0,0) to (7,0) to [short, o-](7,0);
+          \draw [short, o-](0,2) to (0,2) to [short, i=$I_1$](2,2);
+          \draw (2,2) to [R, l_=$\underline{Z}_1$](5,2) to [short, i=$I_2$](6.5,2) to (7,2) to [short, o-](7,2);
+          \draw (5,2) to [R, l_=$\underline{Z}_2$](5,0) to (5,0);
+            \draw[->, thick] (0.5,1.5) -- (0.5,0.5) node[midway, left] {$U_{1}$};
+             \draw[->, thick] (6.5,1.5) -- (6.5,0.5) node[midway, right] {$U_{2}$};
+\end{circuitikz}
+\caption{L-Vierpol }
+\label{fig:L vierpol}
+\end{figure}
+\newpage 
+
+\begin{itemize}
+\item Aus Formel \ref{eq:4} lautet $\underline{a}_{11}(\omega)$:
+
+\begin{equation}
+        \underline{a}_{11}(\omega)=\frac{U_1}{U_2} = \frac{U_1}{U_1\cdot \frac{\underline{Z}_2}{\underline{Z}_1 + \underline{Z}_2}} = \frac{\underline{Z}_1 + \underline{Z}_2}{\underline{Z}_2} 
+        ~\label{eq:17}
+\end{equation}
+  \item $\underline{a}_{12}(\omega)$ wird aus der Formel \ref{eq:6} hergeleitet und ergibt:
+\begin{equation}
+       \underline{a}_{12}(\omega)=\frac{U_1}{I_2} = \frac{U_1}{\frac{U_1}{\underline{Z}_1}} = \underline{Z}_1
+        ~\label{eq:18}
+\end{equation}  
+  \item $\underline{a}_{21}(\omega)$ kann mit der folgenden Formel berechnet werden. Diese Formel wurde aus (\ref{eq:5}) hergeleitet:
+  \begin{equation}
+       \underline{a}_{21}(\omega)=\frac{I_1}{U_2} = \frac{I_1}{I_1 \cdot \underline{Z}_2} = \frac{1}{\underline{Z}_2}
+        ~\label{eq:19}
+\end{equation}
+\item $ \underline{a}_{22}(\omega)$ ist aus der Formel \ref{eq:6} gleich:
+\begin{equation}
+       \underline{a}_{22}(\omega)=\frac{I_1}{I_2} = \frac{I_1}{I_1} = 1
+        ~\label{eq:20}
+\end{equation}
+\end{itemize}
+
+Alle obigen Gleichungen für die a-Parameter werden zu der folgenden Matrix zusammengefasst:
+
+\begin{equation}
+a = \begin{bmatrix}
+ \frac{\underline{Z}_1 + \underline{Z}_2}{\underline{Z}_2} & \underline{Z}_1 \\
+\frac{1}{\underline{Z}_2} & 1
+\end{bmatrix}
+~\label{eq:21}
+\end{equation}
+
+EingangsImpedanz, AusgangsImpedanz,
+Spannungsübersetzung und Stromübersetzung Formeln für Wechselstromvierpol entsprechen den Gleichstromvierpol Formeln (\ref{eq:13} - \ref{eq:16}), aber anstelle von Widerständen werden Impedanzen in die Formeln eingesetzt.
+
+\begin{itemize}
+    \item EigangsImpedanz: ($Z_E$):
+    \begin{equation}
+        R_E = \frac{U_1}{I_1} =  \frac{a_{11}\cdot Z_L + a_{12}}{a_{21}\cdot Z_L + a_{22}} 
+        ~\label{eq:22}
+    \end{equation}
+    \item AusgangsImpedanz ($Z_A$):
+    \begin{equation}
+        R_A = \frac{U_2}{I_2} =  \frac{a_{22}\cdot Z_L + a_{12}}{a_{22}\cdot Z_L + a_{11}}
+        ~\label{eq:23}
+    \end{equation}
+
+    \item Spannungsübersetzung ($g_U$):
+    \begin{equation}
+        g_U = \frac{U_2}{U_1} = \frac{1}{a_{11} + \frac{a_{12}}{Z_L}} 
+        ~\label{eq:24}
+    \end{equation}
+
+    \item Stromübersetzungen ($g_I$):
+     \begin{equation}
+        g_U = \frac{I_2}{I_1} = \frac{1}{a_{22} + a_{21}\cdot Z_L}
+        ~\label{eq:25}
+    \end{equation}
+\end{itemize}
+
+\subsection{Messschaltungen \label{ssec:Messschaltungen}}
+Um die passende Strom- und Spannungsmessung für jeden Parameter zu gewährleisten, müssen verschiedene Messschaltungen für unterschiedliche Parameter aufgebaut werden.
+
+\textbf{Gleichstrommessschaltungen:}
+\begin{itemize}
+    \item $a_{11}$-parameter Messschaltung:
+   \newline Um $a_{11}$ parameter zu bestimmen, sollen nach Formel \ref{eq:4} die Eingangsspannung ($U_1$) und Ausgangsspannung ($U_2$) gemessen werden. Dafür wurde die folgende Messchaltung aufgebaut:
+
+   \begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+       \draw (-2,0) to [V, v^<=$U_q$] (-2,2.5) to (-2,3);
+       \draw (-2,3) to (0,3);
+       \draw (-2,0) to (0,0);
+       \draw (0,0) to [voltmeter, v^<=$U_1$] (0,2.5) to (0,3);
+       \draw (0,0) to (2,0);
+       \draw (0,3) to (2,3);
+       \draw (2,-1) rectangle (8,4);
+         \node at (5,1.5) {Vierpol};
+       \draw (8,3) to (10,3);
+       \draw (10,3) to [voltmeter, v^= $U_2$,invert] (10,0) to (10,0);
+       \draw (10,0) to (8,0);
+    \end{circuitikz}
+    \caption{$a_{11}$ messschaltung}
+    \label{fig:a11}
+    \end{figure}
+
+
+  \item $a_{12}$-parameter Messschaltung:
+   \newline Um $a_{12}$ parameter zu bestimmen, sollen nach Formel \ref{eq:6} die Eingangsspannung ($U_1$) und Ausgangsstrom ($I_2$) gemessen werden. Dafür wurde die folgende Messchaltung aufgebaut:
+
+    \begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+       \draw (-2,0) to [V, v^<=$U_q$] (-2,2.5) to (-2,3);
+       \draw (-2,3) to (0,3);
+       \draw (-2,0) to (0,0);
+       \draw (0,0) to [voltmeter, v^<=$U_1$] (0,2.5) to (0,3);
+       \draw (0,0) to (2,0);
+       \draw (0,3) to (2,3);
+       \draw (2,-1) rectangle (8,4);
+         \node at (5,1.5) {Vierpol};
+       \draw (8,3) to (10,3);
+       \draw (10,3) to [ammeter, i^= $I_2$] (10,0) to (10,0);
+       \draw (10,0) to (8,0);
+    \end{circuitikz}
+    \caption{$a_{12}$ messschaltung}
+    \label{fig:a12}
+    \end{figure}
+
+     \item $a_{21}$-parameter Messschaltung:
+   \newline Um $a_{21}$ parameter zu bestimmen, sollen nach Formel \ref{eq:5} die Eingangsstrom ($I_1$) und Ausgangsspannung ($U_2$) gemessen werden. Dafür wurde die folgende Messchaltung aufgebaut:
+
+   \begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+       \draw (-2,0) to [V, v^<=$U_q$] (-2,2.5) to (-2,3);
+       \draw (-2,3) to [ammeter, i^= $I_1$] (2,3);
+       \draw (-2,0) to (2,0);
+       \draw (2,-1) rectangle (8,4);
+         \node at (5,1.5) {Vierpol};
+       \draw (8,3) to (10,3);
+       \draw (10,3) to [voltmeter, v^= $U_2$,invert] (10,0) to (10,0);
+       \draw (10,0) to (8,0);
+    \end{circuitikz}
+    \caption{$a_{21}$ messschaltung}
+    \label{fig:a21}
+    \end{figure}
+    
+    \newpage
+   \item $a_{22}$-parameter Messschaltung:
+   \newline Um $a_{22}$ parameter zu bestimmen, sollen nach Formel \ref{eq:7} die Eingangsstrom($I_1$) und Ausgangsstrom ($I_2$) gemessen werden. Dafür wurde die folgende Messchaltung aufgebaut:
+
+   \begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+       \draw (-2,0) to [V, v^<=$U_q$] (-2,2.5) to (-2,3);
+       \draw (-2,3) to [ammeter, i^= $I_1$] (2,3);
+       \draw (-2,0) to (2,0);
+       \draw (2,-1) rectangle (8,4);
+         \node at (5,1.5) {Vierpol};
+       \draw (8,3) to (10,3);
+       \draw (10,3) to [ammeter, i^= $I_2$,invert] (10,0) to (10,0);
+       \draw (10,0) to (8,0);
+    \end{circuitikz}
+    \caption{$a_{22}$ messschaltung}
+    \label{fig:a22}
+    \end{figure}
+
+   
+\end{itemize}
+
+\textbf{Wechselstrommessschaltung:}
+
+\begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+       \draw (-2,0) to [V, v^<=$U_q$] (-2,2.5) to (-2,3);
+       \draw (-2,3) to (0,3);
+       \draw (-2,0) to (0,0);
+       \draw (0,0) to [oszilloscope={info={[align=center] \tiny Scope\\ \tiny Ch1}}] (0,2.5) to (0,3);
+       \draw (0,0) to (2,0);
+       \draw (0,3) to (2,3);
+       \draw (2,-1) rectangle (8,4);
+         \node at (5,1.5) {Vierpol};
+       \draw (8,3) to (10,3);
+       \draw (10,3) to [oszilloscope={info'={[align=center] \tiny Scope \\ \tiny Ch2}}] (10,0) to (10,0);
+       \draw (10,0) to (8,0);
+    \end{circuitikz}
+    \caption{Wechselstrommessschaltung}
+    \label{fig:AC}
+    \end{figure}
+
+\section{Versuchsdurchführung und Auswertung\label{sec:Durchfuehrung}}
+
+\subsection{Gleichstrom-Vierpole\label{ssec:DC Vierpol}}
+\subsubsection{Berechnung und Messung der a-Parameter von VPa Vierpol \label{sssec: 3.1.1}}
+
+Das folgende Diagramm zeigt den VPa-Vierpol:
+
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{VPa.jpg}
+    \caption{VPa-Vierpol}
+    \label{fig:VPa}
+\end{figure}
+
+Zur Berechnung der a-Parameter eines Gleichstromvierpols (VPa) werden die Formeln (\ref{eq:8} - \ref{eq:11}) verwendet.
+
+\begin{equation}
+    a_{11} = \frac{R_1 + R_3}{R_3} = \frac{330\,\Omega + 470\,\Omega}{470\,\Omega} = 1,70 
+    \label{eq:26}
+\end{equation}
+
+\begin{equation}
+    a_{12} = R_1 + R_2 + \frac{R_1 \cdot R_2}{R_3} = 330\,\Omega + 150\,\Omega + \frac{330\,\Omega  \cdot 150\,\Omega}{470\,\Omega} =  585,3\,\Omega
+    \label{eq:27}
+\end{equation}
+
+\begin{equation}
+    a_{21} = \frac{1}{R_3} = \frac{1}{470\,\Omega} = 2.13 \cdot 10^{-3}\,S 
+    \label{eq:28}
+\end{equation}
+
+\begin{equation}
+    a_{22} = \frac{R_2 + R_3}{R_3} = \frac{150\,\Omega + 470\,\Omega}{470\,\Omega} = 1,32
+    \label{eq:29}
+\end{equation}
+
+Anhand der oben berechneten a-Parameter sieht die a-Matrix von VPa wie folgt aus:
+
+\begin{equation}
+gerechnete~a(VPa) = \begin{bmatrix}
+ 1,70 & 585,3\,\Omega \\
+2,13\cdot 10^{-3}\,S & 1,32
+\end{bmatrix}
+~\label{eq:30}
+\end{equation}
+
+Nachdem die Schaltung im Ausgang kurzgeschlossen war, wurde $U_1$ auf 10,58 V eingestellt. Anschließend wurden $I_1$ und $I_2$ unter Nutzung der Messschaltungen [\ref{fig:a12}] und [\ref{fig:a22}] gemessen, um $a_{12}$ und $a_{22}$ zu bestimmen.
+
+Aus (\ref{eq:6})
+\begin{equation}
+                a_{12}=\frac{U_1}{I_2} = \frac{10,58\,V}{0,01745\,A} = 606 \,\Omega
+                \label{eq:31}    
+\end{equation}
+
+Aus (\ref{eq:7})
+\begin{equation}
+                a_{22}=\frac{I_1}{I_2} = \frac{0,02346\,A}{0,01745\,A} = 1,34 
+                \label{eq:32}    
+\end{equation}
+
+Um $a_{11}$ und $a_{21}$ zu bestimmen, wurde eine Schaltung mit Leerlauf am Ausgang aufgebaut. Mithilfe der Messschaltungen [\ref{fig:a11}] und [\ref{fig:a21}] wurden  $U_2$ und $I_1$ gemessen. Eingangsspannung $U_1$ wurde nicht geändert.
+
+Aus (\ref{eq:4})
+\begin{equation}
+                a_{11}=\frac{U_1}{U_2} = \frac{10,58\,V}{6,22\,V} = 1,70 
+                \label{eq:33}    
+\end{equation}
+
+Aus (\ref{eq:5})
+\begin{equation}
+                a_{21}=\frac{I_1}{U_2} = \frac{0,01428\,A}{6,22\,V} = 2,296\cdot10^{-3} \,S
+                \label{eq:34}    
+\end{equation}
+
+Die gemessene a-Matrix von VPa beträgt:
+
+\begin{equation}
+gemessene~a (VPa) = \begin{bmatrix}
+1,70 & 606\,\Omega \\
+2,296\cdot10^{-3} \,S & 1,34 
+\end{bmatrix}
+~\label{eq:35}
+\end{equation}
+Es ist festzustellen, dass zwischen den berechneten und den gemessenen a-Parametern eine geringe Abweichung besteht, da diese hauptsächlich durch die nichtidealen Eigenschaften der verwendeten Messgeräte verursacht wird. Der endliche Innenwiderstand des Amperemeters beeinflusst den Stromfluss, während der hohe, aber nicht unendliche Innenwiderstand des Voltmeters die Spannungsmessung verfälschen kann, was zu systematischen Messfehlern führt.
+
+\subsubsection{Analyse eines unbekannten Vierpols (VPb)} \label{sssec: 3.1.2}
+Nun wird ein unbekannter Vierpol (VPb, Abbildung \ref{fig:VPb}) untersucht.
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{VPb.png}
+    \caption{VPb Vierpol}
+    \label{fig:VPb}
+\end{figure}
+
+Zur Bestimmung der a-Parameter dieses Vierpols wurde eine Eingangsspannung ($U_1$) von 14,84 V eingesetzt und die anderen erforderlichen Größen mithilfe der Messschaltungen [\ref{fig:a11}] – [\ref{fig:a22}] gemessen.
+\newline
+aus (\ref{eq:4})
+\begin{equation}
+    a_{11} = \frac{U_1}{U_2} = \frac{14,84~V}{10,09~V} = 1,47 
+    \label{eq:36}
+\end{equation}
+
+aus (\ref{eq:6}) 
+\begin{equation}
+    a_{12} = \frac{U_1}{I_2} = \frac{14,84~V}{1.26\cdot 10^{-2}~A} = 1178~\Omega
+     \label{eq:37}
+\end{equation}
+
+aus (\ref{eq:5})
+\begin{equation}
+    a_{21} = \frac{I_1}{U_2} = \frac{1\cdot10^{-2}~A}{10~V} = 1\cdot10^{-3}~S
+     \label{eq:38}
+\end{equation}
+aus (\ref{eq:7})
+\begin{equation}
+     a_{22} = \frac{I_1}{I_2} = \frac{18,37~V}{12,4~V} = 1,48 
+      \label{eq:39}
+\end{equation}
+Deshalb ist die a-Matrix von VPb wie folgt: 
+\begin{equation}
+a~(VPb) = \begin{bmatrix}
+ 1,47 & 1178~\,\Omega \\
+1\cdot10^{-3}~S & 1,48
+\end{bmatrix}
+~\label{eq:40}
+\end{equation}
+Um festzustellen, ob VPb Vierpol ein symmetrischer Vierpol ist, wird die Determinante der a-Matrix berechnet. Ist die Determinante gleich 1, dann ist der Vierpol bekanntermaßen symmetrisch.
+
+\begin{equation}
+    det~(a) = (1,47\cdot 1,48 ) - (1178\cdot1\cdot10^{-3})=1
+    \label{eq:41}
+\end{equation}
+
+Die Determinante ist 1, daher ist VPb ein symmetrischer Vierpol.
+
+Weiterhin sind der Eingangswiderstand ($R_E$), die Spannungsübersetzung ($g_U$) und die Stromübersetzung ($g_I$) für zwei Lastwiderstände, $R_{L1} = 2200\,\Omega$ und $R_{L2} = 0\,\Omega$, durch Rechnung und Messung zu bestimmen und miteinander zu vergleichen.
+
+\textbf{Für $R_{L1} = 2200\,\Omega$}
+
+Eingangswiderstand ($R_E$):
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:13}:
+    \begin{equation}
+        R_E= \frac{a_{11}\cdot R_L + a_{12}}{a_{21}\cdot R_L + a_{22}} = \frac{1,47\cdot 2200\,\Omega + 1178\,\Omega}{1\cdot10^{-3}~S\cdot2200\,\Omega  + 1,48} = 1199~\,\Omega
+        \label{eq:42}
+    \end{equation}
+     \item Messtechnisch:
+    \begin{equation}
+        R_E= 1198\,\Omega
+        \label{eq:43}
+        \end{equation}
+\end{itemize}
+Spannungsübersetzung ($g_U$):
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:15}:
+    \begin{equation}
+     g_U = \frac{1}{a_{11} + \frac{a_{12}}{R_L}} = \frac{1}{1,47 + \frac{1178~\Omega}{2200~\Omega}} = 0,497
+     \label{eq:44}
+      \end{equation} 
+     \item Messtechnisch:
+      \begin{equation}
+          g_U = \frac{U_2}{U_1} = \frac{7,34~V}{14,84~V} = 0,495
+          \label{eq:45}
+      \end{equation}
+\end{itemize}
+Stromübersetzung ($g_I$):
+\begin{itemize}
+\item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:16}:
+    \begin{equation}
+         g_I  = \frac{1}{a_{22} + a_{21}\cdot R_L} = \frac{1}{1,48 + 1\cdot10^{-3}~S\cdot 2200~\Omega} = 0,272
+      \label{eq:46}
+      \end{equation}
+       \item Messtechnisch:
+      \begin{equation}
+      g_I = \frac{I_2}{I_1}=\frac{3,33~mA}{12,25~mA} = 0,272
+       \label{eq:47}
+      \end{equation}
+      \end{itemize}
+\textbf{Für $R_{L2} = 0\,\Omega$}
+
+Eingangswiderstand ($R_E$):
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:13}:
+    \begin{equation}
+        R_E= \frac{a_{11}\cdot R_L + a_{12}}{a_{21}\cdot R_L + a_{22}} = \frac{1,47\cdot 0\,\Omega + 1178\,\Omega}{1\cdot10^{-3}~S\cdot0\,\Omega  + 1,48} = 796~\,\Omega
+        \label{eq:48}
+    \end{equation}
+     \item Messtechnisch::
+    \begin{equation}
+        R_E= 790\,\Omega
+        \label{eq:49}
+        \end{equation}
+\end{itemize}
+Spannungsübersetzung ($g_U$):
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von der $a_{11}$ Wert in [\ref{eq:36}]:
+    \begin{equation}
+     g_U = \frac{U_2}{U_1}=\frac{1}{a_{11}} = \frac{1}{1,47} = 0,680
+     \label{eq:50}
+      \end{equation} 
+      \item Messtechnisch:
+      \begin{equation}
+          g_U = \frac{U_2}{U_1} = \frac{10~V}{14,84~V} = 0,674
+          \label{eq:51}
+      \end{equation}
+\end{itemize}
+Stromübersetzung ($g_I$):
+\begin{itemize}
+\item Rechnerisch:
+    \newline Unter Nutzung von der $a_{22}$ Wert in [\ref{eq:39}]:
+    \begin{equation}
+         g_I  = \frac{I_2}{I_1}= \frac{1}{a_{22}} = \frac{1~A}{1,48~A} = 0,676
+      \label{eq:52}
+      \end{equation}
+      \item Messtechnisch:
+      \begin{equation}
+      g_I = \frac{I_2}{I_1}=\frac{12,396~mA}{18,36~mA} = 0,675
+       \label{eq:53}
+      \end{equation}
+      \end{itemize}
+
+Die obig aufgeführten, gemessenen und errechneten Werte weisen eine signifikante Korrelation auf, wobei die Werte eine sehr gute Übereinstimmung aufweisen, wenngleich in einigen Fällen minimale Abweichungen zu verzeichnen sind.
+
+Es wird zusätzlich ersucht, ein $\Pi$-Ersatzschaltbild für den betrachteten Vierpol aufzustellen und
+die drei Widerstände der Ersatzschaltung zu berechnen.
+
+Die a-Matrix für den $\Pi$-Vierpol ist wie folgt definiert:
+\begin{equation}
+    a = \begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\frac{R_2+R_3}{R_3} & R_2 \\
+\frac{R_1+R_2+R_3}{R_1 \cdot R_3} & \frac{R_1+R_2}{R_1}
+\end{bmatrix}
+\label{eq:54}
+\end{equation}
+wobei:
+\begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+            \draw [short, o-](0,0) to (0,0) to (7,0) to [short, o-](7,0);
+         \draw (2,0) to [R, l_=$R_1$](2,2) to (2,2);
+          \draw [short, o-](0,2) to (0,2) to [short, i=$I_1$](2,2);
+          \draw (2,2) to [R, l_=$R_2$](5,2) to [short, i=$I_2$](6.5,2) to (7,2) to [short, o-](7,2);
+          \draw (5,2) to [R, l_=$R_3$](5,0) to (5,0);
+            \draw[->, thick] (0.5,1.5) -- (0.5,0.5) node[midway, left] {$U_{1}$};
+             \draw[->, thick] (6.5,1.5) -- (6.5,0.5) node[midway, right] {$U_{2}$};
+\end{circuitikz}
+\label{VPb known}
+\caption{VPb - $\Pi$-Vierpol}
+\end{figure}
+
+Aus der bekannten $a_{12}$ in [\ref{eq:37}] und unter Nutzung der Matrix (\ref{eq:54}):
+\begin{equation}
+    R_2 = a_{12} = 1178~\Omega
+    \label{eq:55}
+\end{equation}
+
+Aus der bekannten $a_{11}$ in [\ref{eq:36}] und die gerechnete $R_2$ in [\ref{eq:55}] und unter Nutzung der Matrix (\ref{eq:54}):
+\begin{equation}
+\begin{split}
+      \frac{R_2+R_3}{R_3} & = a_{11} = 1,47 \\
+       \frac{R_2}{R_3} + 1 & = 1,47  \\
+      \frac{1178~\Omega}{R_3}  &= 1,47 - 1 \\
+      R_3  &= \frac{1178~\Omega}{0,47} \\
+       R_3  &= 2506 ~\Omega
+    \end{split}
+     \label{eq:56}
+\end{equation}
+
+Aus der bekannten $a_{22}$ in [\ref{eq:39}] und die gerechnete $R_2$ in [\ref{eq:55}] und unter Nutzung der Matrix (\ref{eq:54}):
+\begin{equation}
+\begin{split}
+      \frac{R_1+R_2}{R_1} & = a_{22} = 1,48 \\
+       1 + \frac{R_2}{R_1} & = 1,48  \\
+      \frac{1178~\Omega}{R_1}  &= 1,48 - 1 \\
+      R_1  &= \frac{1178~\Omega}{0,48} \\
+       R_1  &= 2454 ~\Omega
+    \end{split}
+     \label{eq:57}
+\end{equation}
+
+Die Schaltung von VPb Vierpol mit den bekannten Widerständen ist demnach wie folgt zu gestalten:
+\begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+            \draw [short, o-](0,0) to (0,0) to (7,0) to [short, o-](7,0);
+         \draw (2,0) to [R, l=$2454 ~\Omega$ ](2,2) to (2,2);
+          \draw [short, o-](0,2) to (0,2) to [short, i=$I_1$](2,2);
+          \draw (2,2) to [R, l=$1178~\Omega$](5,2) to [short, i=$I_2$](6.5,2) to (7,2) to [short, o-](7,2);
+          \draw (5,2) to [R, l=$2506 ~\Omega$](5,0) to (5,0);
+            \draw[->, thick] (0,1.5) -- (0,0.5) node[midway, left] {$U_{1}$};
+             \draw[->, thick] (7,1.5) -- (7,0.5) node[midway, right] {$U_{2}$};
+\end{circuitikz}
+\label{VPb with resistances}
+\caption{VPb Vierpol mit den bekannten Widerständen}
+\end{figure}
+
+\subsubsection{Kettenschaltung von Vierpole Analyse (VPa und VPb):} 
+\label{sssec: 3.1.3}
+Nun wurde eine Kettenschaltung von zwei Vierpolen (VPa (\ref{sssec: 3.1.1}) und VPb (\ref{sssec: 3.1.2})) untersucht. Zunächst wurde VPb an VPa gekettet und untersucht, anschließend wurde die Kettung von VPa an VPb analysiert.
+
+Es wurde gefordert, die Spannungsübersetzung sowie den Eingangswiderstand für beide Fälle zu berechnen und zu messen. Die errechneten Werte werden anschließend mit den gemessenen Werten verglichen.
+
+Um beide großen Größen rechnerisch zu bestimmen, ist die A-Matrix der Kettenschaltung erforderlich. Dies erfolgt durch Matrixmultiplikation der A-Matrix von VPa mit der A-Matrix von VPb für Fall 1 und umgekehrt für Fall 2.
+
+\textbf{Fall 1: Kettenschaltung von VPa nach VPb:}
+
+\begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+            \draw [short, o-](-1,0) to (-1,0) to (1,0);
+             \draw [short, o-](-1,2) to (-0.5,2); 
+             \draw [short, i = $I_1$](-0.5,2) to (1,2); 
+             \draw (1,-0.5) rectangle (4,2.5);
+             \node at (2.5,1) {VPa} ; 
+             \draw (4,0) to [short, -o] (5,0) to (6,0);
+             \draw (4,2) to [short, -o](5,2) to (6,2);
+             \draw (6,-0.5) rectangle (9,2.5);
+              \node at (7.5,1) {VPb} ; 
+             \draw (9,0) to [short, -o](11,0) to (11,0);
+              \draw (9,2) to [short, i= $I_2$] (11,2) to [short, -o](11,2) to (11,2);
+            \draw[->, thick] (-0.5,1.5) -- (-0.5,0.5) node[midway, left] {$U_{1}$};
+             \draw[->, thick] (10.5,1.5) -- (10.5,0.5) node[midway, right] {$U_{2}$};
+\end{circuitikz}
+\label{fig: VPa -> VPb}
+\caption{Kettenschaltung Fall 1 (VPa nach VPb)}
+\end{figure}
+
+Die a-Matrix Rechnung von Fall 1 erfolgt durch die Multiplikation der a-Matrix von VPa aus Gleichung (\ref{eq:30}) mit der a-Matrix von VPb aus Gleichung (\ref{eq:40}):
+\begin{equation}
+ \begin{split}
+     a-Matrix &= a(VPa) \cdot a(VPb) \\
+              &= \begin{bmatrix}
+ 1,70 & 585,3\,\Omega \\
+2,13\cdot10^{-3}~S & 1,32
+\end{bmatrix} \cdot \begin{bmatrix}
+ 1,47 & 1178~\,\Omega \\
+1\cdot10^{-3}~S & 1,48
+\end{bmatrix} \\
+&= \begin{bmatrix}
+    (1,70 \cdot 1,47) + (585.3~\Omega\cdot1\cdot10^{-3}~S) &  (1,70 \cdot 1178~\Omega) + (585.3~\Omega\cdot 1,48) \\
+    (2,13\cdot10^{-3}~S\cdot1,47) + (1,32\cdot1\cdot10^{-3}~S) & (2,13\cdot10^{-3}~S\cdot1178~\Omega) + (1,32\cdot1,48) 
+\end{bmatrix}  \\
+a-Matrix &= \begin{bmatrix}
+ 3,08 & 2869~\,\Omega \\
+4,45\cdot10^{-3}~S & 4,46
+\end{bmatrix}
+ \label{eq:58}
+ \end{split}   
+\end{equation}
+
+Mit der a-Matrix können nun die Spannungsübersetzung und der Eingangswiderstand berechnet werden.
+
+\textbf{Spannungsübersetzung ($g_U$):}
+\begin{itemize}
+    \item Rechnerisch:
+        \newline Unter Nutzung von der $a_{11}$ Wert in [\ref{eq:58}]:
+         \begin{equation}
+              g_U = \frac{U_2}{U_1}=\frac{1}{a_{11}} = \frac{1}{3,08} = 0,325
+             \label{eq:59}
+         \end{equation}
+     \item Messtechnisch:
+      \begin{equation}
+          g_U = \frac{U_2}{U_1} = \frac{5,042~V}{15,567~V} = 0,324
+          \label{eq:60}
+      \end{equation}
+\end{itemize}
+\textbf{Eingangswiderstand ($R_E$):}
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:13}:
+    \begin{equation}
+        R_E= \frac{a_{11}\cdot R_L + a_{12}}{a_{21}\cdot R_L + a_{22}} = \frac{1,47\cdot 0\,\Omega + 2869 \,\Omega}{1\cdot10^{-3}~S\cdot 0\,\Omega  + 4.46} = 643~\,\Omega
+        \label{eq:61}
+    \end{equation}
+     \item Messtechnisch:
+    \begin{equation}
+        R_E= 695\,\Omega
+        \label{eq:62}
+        \end{equation}
+\end{itemize}
+\textbf{Fall 2: Kettenschaltung von VPb nach VPa:}
+\begin{figure}[h!]
+	\centering
+	\begin{circuitikz}[circuit ee IEC]
+            \draw [short, o-](-1,0) to (-1,0) to (1,0);
+             \draw [short, o-](-1,2) to (-0.5,2); 
+             \draw [short, i = $I_1$](-0.5,2) to (1,2); 
+             \draw (1,-0.5) rectangle (4,2.5);
+             \node at (2.5,1) {VPb} ; 
+             \draw (4,0) to [short, -o] (5,0) to (6,0);
+             \draw (4,2) to [short, -o](5,2) to (6,2);
+             \draw (6,-0.5) rectangle (9,2.5);
+              \node at (7.5,1) {VPa} ; 
+             \draw (9,0) to [short, -o](11,0) to (11,0);
+              \draw (9,2) to [short, i= $I_2$] (11,2) to [short, -o](11,2) to (11,2);
+            \draw[->, thick] (-0.5,1.5) -- (-0.5,0.5) node[midway, left] {$U_{1}$};
+             \draw[->, thick] (10.5,1.5) -- (10.5,0.5) node[midway, right] {$U_{2}$};
+\end{circuitikz}
+\label{fig: VPb -> VPa}
+\caption{Kettenschaltung Fall 2 (VPb nach VPa)}
+\end{figure}
+\newline
+Die a-Matrix von Fall 2 ergibt sich durch die Multiplikation der a-Matrix von VPb aus Gleichung (\ref{eq:40}) mit der a-Matrix von VPa aus Gleichung (\ref{eq:30}):
+
+\begin{equation}
+ \begin{split}
+     a-Matrix &= a(VPb) \cdot a(VPa) \\
+&=\begin{bmatrix}
+ 1,47 & 1178~\,\Omega \\
+1\cdot10^{-3}~S & 1,48
+\end{bmatrix} \cdot \begin{bmatrix}
+ 1,70 & 585,3\,\Omega \\
+2,13\cdot10^{-3}~S & 1,32
+\end{bmatrix} \\
+& = \begin{bmatrix}
+    (1.47\cdot1,70)+(1177~\Omega \cdot 2 \cdot 10^{-3}~S) & (1,47\cdot585,3~\Omega) + (1178~\Omega \cdot 1,32) \\
+    (1\cdot10^{-3}~S\cdot1,70)+(1,48\cdot2,13\cdot10^{-3}~S) &(1\cdot10^{-3}~S\cdot585,3\Omega)+(1,48\cdot1,32) 
+\end{bmatrix} \\
+a-Matrix&= \begin{bmatrix}
+ 4,86 & 2415~\,\Omega \\
+4,85\cdot10^{-3}~S & 2,54
+\end{bmatrix}  
+\end{split}
+\label{eq:63}
+\end{equation}
+Mit der a-Matrix können nun die Spannungsübersetzung und der Eingangswiderstand berechnet werden.
+
+\textbf{Spannungsübersetzung ($g_U$):}
+\begin{itemize}
+    \item Rechnerisch:
+        \newline Unter Nutzung von der $a_{11}$ Wert in [\ref{eq:63}]:
+         \begin{equation}
+              g_U = \frac{U_2}{U_1}=\frac{1}{a_{11}} = \frac{1}{4,86} = 0,206
+             \label{eq:64}
+         \end{equation}
+     \item Messtechnisch:
+      \begin{equation}
+          g_U = \frac{U_2}{U_1} = \frac{3,13~V}{15,566~V} = 0,201
+          \label{eq:65}
+      \end{equation}
+\end{itemize}
+\textbf{Eingangswiderstand ($R_E$):}
+\begin{itemize}
+    \item Rechnerisch:
+    \newline Unter Nutzung von Formel \ref{eq:13}:
+    \begin{equation}
+        R_E= \frac{a_{11}\cdot R_L + a_{12}}{a_{21}\cdot R_L + a_{22}} = \frac{4,86\cdot 0\,\Omega + 2415 \,\Omega}{4,85\cdot10^{-3}~S\cdot 0\,\Omega  + 2,54} = 951~\,\Omega
+        \label{eq:66}
+    \end{equation}
+     \item Messtechnisch:
+    \begin{equation}
+        R_E= 1030\,\Omega
+        \label{eq:67}
+        \end{equation}
+\end{itemize}
+
+\subsection{Wechselstrom-Vierpole \label{ssec:AC Vierpol}}
+In diesem Versuch wurde der Vierpol aus Abbildung (\ref{fig:AC Vierpol}) untersucht.
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{AC vierpol.jpg}
+    \caption{Wechselstrom-Vierpol}
+    \label{fig:AC Vierpol}
+\end{figure}
+
+\subsubsection{Komplexen a-Parameter} 
+\label{sssec: 3.2.1}
+Um die a-Parameter für den Wechselstrom-Vierpol [\ref{fig:AC Vierpol}] zu berechnen, werden die Impedanzen der Reihenkomponenten ($R_1$, $R_L$ und $\underline{Z}_L$) zu $\underline{Z}_1$ zusammengefasst. Anschließend werden die Formeln (\ref{eq:17} zu \ref{eq:20}) zur Berechnung des einzelnen a$(\omega)$-Parameters verwendet.
+
+\begin{equation}
+     \underline{Z}_1 = R_1+R_L+\underline{Z}_L
+                     = R_1 + R_L + j\omega L
+\end{equation}
+
+Unter Nutzung von Formel [\ref{eq:17}]:
+\begin{equation}
+\begin{split}
+\underline{a}_{11}(\omega) &= \frac{\underline{Z}_1 + \underline{Z}_2}{\underline{Z}_2} \\  &= 1+ \frac{\underline{Z}_1 }{\underline{Z}_2} \\
+&=1+\frac{R_1 + R_L + j\omega L}{\frac{1}{j\omega C}} \\
+\underline{a}_{11}(\omega)& = 1 + j\omega C(R_1 + R_L + j\omega L) 
+\end{split}
+~\label{eq:69} 
+\end{equation}
+
+Aus der Formel [\ref{eq:18}]:
+\begin{equation}
+       \underline{a}_{12}(\omega)
+ = \underline{Z}_1 =  R_1 + R_L + j\omega L
+        ~\label{eq:70}
+\end{equation}  
+
+Unter Nutzung der Formel [\ref{eq:19}]:
+
+ \begin{equation}
+       \underline{a}_{21}(\omega)
+ = \frac{1}{\underline{Z}_2} = \frac{1}{\frac{1}{j\omega C}} = j\omega C
+        ~\label{eq:71}
+\end{equation}
+
+Aus der Formel [\ref{eq:20}]: 
+\begin{equation}
+       \underline{a}_{22}(\omega)=1
+        ~\label{eq:72}
+\end{equation}
+
+Die a-Matrix sieht deshalb allgemein wie folgt aus:
+
+\begin{equation}
+a = \begin{bmatrix}
+ 1 + j\omega C(R_1 + R_L + j\omega L) & R_1 + R_L + j\omega L \\
+j\omega C & 1
+\end{bmatrix}
+~\label{eq:73}
+\end{equation}
+
+Nun werden für die drei Frequenzen $f_1$ (150 Hz), $f_2$ (550 Hz) und $f_3$ (1500 Hz) die Zahlenwerte von $\underline{a}_{11}$ und $\underline{a}_{12}$ nach Betrag und Phase ausgerechnet.
+
+\textbf{Für $f_1$ = 150 Hz:}
+\begin{equation}
+  \omega_1 = 2\pi f_1 = 2\pi\cdot150~Hz= 300\pi
+    \label{eq:74}
+\end{equation}
+Nach der Formel [\ref{eq:69}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{11}(\omega_1)& = 1 + j\omega_1 C(R_1 + R_L + j\omega_1 L) \\ 
+        & = 1 + (2,3\cdot10^{-6}~F)\cdot(300\pi~Hz) j\cdot(56~\Omega + 16,5~\Omega + (0,026~H)\cdot(300\pi~Hz)j) \\
+        &= 1+ 2,168\cdot10^{-3}~\Omega j \cdot(72,5~\Omega + 24,504~\Omega j) \\
+       & = 0,947 + 0,157j \\
+  \underline{a}_{11}(\omega_1)& = 0,9598e^{j\cdot9,425^\circ}
+    \end{split}
+    \label{eq:75}
+\end{equation}
+
+Nach der Formel [\ref{eq:70}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{12}(\omega_1)& = R_1 + R_L + j\omega_1 L \\ 
+        & = 56~\Omega + 16,5~\Omega + (0,026~H)\cdot(300\pi~Hz)j \\
+        &= 72,5~\Omega + 24,504~\Omega j \\
+  \underline{a}_{12}(\omega_1)& = 76,5e^{j\cdot18,67^\circ}
+    \end{split}
+    \label{eq:76}
+\end{equation}
+
+\textbf{Für $f_2$ = 550 Hz:}
+\begin{equation}
+  \omega_2 = 2\pi f_2 = 2\pi\cdot550~Hz= 1100\pi
+    \label{eq:77}
+\end{equation}
+Nach der Formel [\ref{eq:69}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{11}(\omega_2)& = 1 + j\omega_2 C(R_1 + R_L + j\omega_2 L) \\ 
+        & = 1 + (2,3\cdot10^{-6}~F)\cdot(1100\pi~Hz) j\cdot(56~\Omega + 16,5~\Omega + (0,026~H)\cdot(1100\pi~Hz)j) \\
+        &= 1+ 7,948\cdot10^{-3}~\Omega j \cdot(72,5~\Omega + 89,850~\Omega j) \\
+       & = 0,286 + 0,576j \\
+  \underline{a}_{11}(\omega_2)& = 0,6432e^{j\cdot63,613^\circ}
+    \end{split}
+    \label{eq:78}
+\end{equation}
+
+Nach der Formel [\ref{eq:70}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{12}(\omega_2)& = R_1 + R_L + j\omega_2 L \\ 
+        & = 56~\Omega + 16,5~\Omega + (0,026~H)\cdot(1100\pi~Hz)j \\
+        &= 72,5~\Omega + 89,850~\Omega j \\
+  \underline{a}_{12}(\omega_2)& = 115,5e^{j\cdot51,1^\circ}
+    \end{split}
+    \label{eq:79}
+\end{equation}
+
+\textbf{Für $f_3$ = 1500 Hz:}
+\begin{equation}
+  \omega_3 = 2\pi f_3 = 2\pi\cdot1500~Hz= 3000\pi
+    \label{eq:80}
+\end{equation}
+Nach der Formel [\ref{eq:69}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{11}(\omega_3)& = 1 + j\omega_3 C(R_1 + R_L + j\omega_3 L) \\ 
+        & = 1 + (2,3\cdot10^{-6}~F)\cdot(3000\pi~Hz) j\cdot(56~\Omega + 16,5~\Omega + (0,026~H)\cdot(3000\pi~Hz)j) \\
+        &= 1+ 0,02168~\Omega j \cdot(72,5~\Omega + 245,04~\Omega j) \\
+       & = -4,313 + 1,572j \\
+  \underline{a}_{11}(\omega_3)& = 4,59e^{j\cdot159,97^\circ}
+    \end{split}
+    \label{eq:81}
+\end{equation}
+
+Nach der Formel [\ref{eq:70}]:
+\begin{equation}
+    \begin{split}
+        \underline{a}_{12}(\omega_3)& = R_1 + R_L + j\omega_3 L \\ 
+        & = 56~\Omega + 16,5~\Omega + (0,026~H)\cdot(3000\pi~Hz)j \\
+        &= 72,5~\Omega + 245,04~\Omega j \\
+  \underline{a}_{12}(\omega_3)& = 255,5e^{j\cdot73,52^\circ}
+    \end{split}
+    \label{eq:82}
+\end{equation}
+
+Die Werte von $\underline{a}_{11}$ und $\underline{a}_{12}$ Parametern für alle drei Frequenzen sind in Tabelle [\ref{tab:table1}] zusammengefasst.
+
+\begin{table}[h!]
+\centering
+\resizebox{0.8\textwidth}{!} {
+\begin{tabular}{|c|c|c|}
+  \hline
+  Frequenzen (f) &  $\underline{a}_{11}(\omega)$ &  $\underline{a}_{12}(\omega)$ \\  
+  \hline
+  150 Hz & $0,9598e^{j\cdot9,425^\circ}$ & $76,5e^{j\cdot18,67^\circ}$ \\  
+  \hline
+  550 Hz & $0,6432e^{j\cdot63,613^\circ}$ & $115,5e^{j\cdot51,1^\circ}$ \\
+  \hline
+  1500 Hz & $4,59e^{j\cdot159,97^\circ}$ & $255,5e^{j\cdot73,52^\circ}$ 
+   \\
+  \hline
+\end{tabular}  } 
+\caption{Komplexe Werte von $\underline{a}_{11}(\omega)$ und $\underline{a}_{12}(\omega)$}
+\label{tab:table1}
+\end{table}
+
+\newpage 
+\subsubsection{Leerlaufspannungsübersetzung  \texorpdfstring{$\underline{g}_{uL}$}{guL}}
+
+Die Leerlaufspannungsübersetzung für mehrere Frequenzen wurde mithilfe der Messschaltung [\ref{fig:AC}] ermittelt. Die Eingangsspannung und die Ausgangsspannung wurden mit dem Oszilloskop gemessen. Die Leerlaufspannungsübersetzung lässt sich durch die Formel ( $g_{uL} = \frac{U_2}{U_1}$) berechnen. Die Ergebnisse sind in Tabelle (\ref{tab:my_label}) dargestellt.
+
+ 
+\begin{table} [h!]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|}
+    \toprule 
+    Frequenz (f)/ Hz & Eingangsspannung $U_1$/ V & Ausgangsspannung $U_2$ / V & $\phi/\,^\circ$ & $g_{uL} = \frac{U_2}{U_1}$ \\
+    \hline
+     49,89 (50) &  10,02 &   10,00  &   $-11,52$   & 0,998    \\
+     \midrule
+     150,2 (150)  &  9,82    &  10,20    & $-13,35$  & 1,039 \\
+      \midrule
+     250,7 (250)   &   9,179   &  10,39    &  $-18,94$    & 1,132  \\  \midrule
+     349,6 (350)   &  8,321 & 10,40     & $-28,47$     &  1,250   \\  \midrule
+     450,3 (450)   &  7,312    & 10,01   &  $-44,04$    & 1,369    \\  \midrule
+     549,4 (550)   &  6,177    & 9,202     & $-63,77$   & 1,490    \\   \midrule
+     648,0  (650)  &  5,790    &  8,158    & $-88,90$   & 1,409    \\  \midrule
+     754,2 (750)   &  6,155    &  6,960    & $-112,5$   & 1,138    \\   \midrule
+     847,7 (850)   &  6,724    &  5,850    & $-126,3$   & 0,870    \\    \midrule
+     953,8 (950)   &  7,362    &  4,737    & $-136,7$   & 0,643    \\   \midrule
+     1098 (1050)   &   8,000   &   3,724   &  $-146,5$   & 0,466    \\   \midrule
+     1496  (1500)  &   9,000   &   2,100   &  $-156,6$   & 0,233    \\    \midrule
+     5009  (5000)  &   9,500   &   0,167  &   $-171,2$   & 0,0176   \\     
+     \hline
+    \end{tabular} 
+    \caption{Messwerte für verschiedene Frequenzen und die Spannungsübersetzung}
+    \label{tab:my_label}
+\end{table}
+
+Nun kann man die Spannung\"ubersetzung von den drei Frequenzen aus (\ref{sssec: 3.2.1}) mithilfe von der gerechneten $\underline{a}_{11}(\omega)$ in Tabelle [\ref{tab:table1}] rechnerisch bestimmen, und dann mit der gemessenen Spannung\"ubersetzung in Tabelle [\ref{tab:my_label}] vergleichen.
+
+\textbf{Für $f_1$ = 150 Hz:}
+\newline Rechnerisch:
+\begin{equation}
+     g_{uL}(\omega_1) = \frac{U_2}{U_1} = \frac{1}{\underline{a}_{11}(\omega_1)} = \frac{1}{0,9598e^{9,425^\circ}} = 1,042e^{j\cdot-9,425^\circ}
+    \label{eq:83}
+\end{equation}
+
+\textbf{Für $f_2$ = 550 Hz:}
+\newline Rechnerisch:
+\begin{equation}
+     g_{uL}(\omega_2) = \frac{U_2}{U_1} = \frac{1}{\underline{a}_{11}(\omega_2)} = \frac{1}{0,6432e^{63,613^\circ}} = 1,554e^{j\cdot-63,613^\circ}
+    \label{eq:84}
+\end{equation}
+
+\textbf{Für $f_3$ = 1500 Hz:}
+\newline Rechnerisch:
+\begin{equation}
+     g_{uL}(\omega_3) = \frac{U_2}{U_1} = \frac{1}{\underline{a}_{11}(\omega_3)} = \frac{1}{4,59e^{159,97^\circ}} = 0,217e^{j\cdot-159,97^\circ}
+    \label{eq:85}
+\end{equation}
+
+In Tabelle [\ref{tab:table 3}] wird die gemessene und die berechnete Spannungsübersetzung ($g_{uL}$) in Bezug auf  Betrag und Phase verglichen.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline 
+     \multirow{3}{*}{Frequenz (f) / Hz} & \multicolumn{4}{|c|}{Spannungsubersetzung ($g_{uL}$)} \\ \cline{2-5}
+    \cline{2-5} 
+                                & \multicolumn{2}{|c|}{Rechnerisch}  &  \multicolumn{2}{|c|}{Messtechnisch} \\
+     \cline{2-5}
+     & Betrag $|g_{uL}|$ & Phase $\phi/\,^\circ$  & Betrag $|g_{uL}|$ & Phase $\phi/\,^\circ$ \\
+\hline
+ 150 & 1,042  &  \(-9,425\) & 1,039 & \(-13,35\) \\
+ \hline 
+ 550 & 1,554  &  -63,613  & 1,490 & -63,77 \\
+ \hline 
+ 1500 & 0,217 & -159,97 &  0,233 & -156,6  \\
+ \hline
+    \end{tabular}
+    \caption{Vergleich der gemessenen und der berechneten Spannungsübersetzung}
+    \label{tab:table 3}
+\end{table}
+
+In den folgenden Grafiken ist das Verhältnis der Spannungsübersetzung zur Frequenz dargestellt:
+
+\textbf{Lineares Verhältnis zwischen Amplitudenfrequenzgang $|g_{uL}|$ und Frequenz bis 2000 Hz:}
+    \begin{figure} [h!]
+        \centering
+        \includegraphics[width=0.8\linewidth]{Graph 1.jpg}
+        \caption{ Amplitudenfrequenzgang $|g_{uL}|$ und Frequenz bis 2000 Hz}
+        \label{fig:graph 1}
+    \end{figure}
+
+\newpage 
+\textbf{Doppelt logarithmisches Verhältnis zwischen dem Amplitudenfrequenzgang $|g_{uL}|$ und der Frequenz bis 5000 Hz:}
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Graph 2.jpg}
+    \caption{ log (Amplitudenfrequenzgang $|g_{uL}|$) und log (Frequenz bis 5000 Hz)}
+    \label{fig:Graph 2}
+\end{figure}
+
+\textbf{Lineares Verhältnis zwischen  Phasenfrequenzgang $|\phi_{guL}|$ und Frequenz bis 2000 Hz:}
+
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Graph 3.jpg}
+    \caption{Phasenfrequenzgang $|\phi_{guL}|$ und Frequenz bis 2000 Hz}
+    \label{fig:Graph 3}
+\end{figure}
+
+\newpage 
+\textbf{Die Ortskurve von $g_{uL}$:}
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Graph 4.png}
+    \caption{Ortskurve $g_{uL}$}
+    \label{fig:Graph 4}
+\end{figure}
+
+Aus den Abbildungen (\ref{fig:graph 1}) und (\ref{fig:Graph 2}) kann man erkennen, dass es sich bei der Vierpolschaltung um einen Tiefpass handelt. Das heißt, dass niedrige Frequenzen (bis 550 Hz) durchgelassen werden, während hohe Frequenzen (ab 550 Hz) gedämpft werden.
+
+\subsubsection{Wechselvierpolschaltung mit einem Lastwiderstand $R_L$}
+
+Nun wird ein Lastwiderstand ($Z_L = R_L = 2200~\Omega$) an den Wechselstromvierpol angeschlossen. Die folgende Abbildung zeigt die neue Schaltung.
+
+\begin{figure} [h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{AC vierpol + R.jpg}
+    \caption{AC-Vierpol mit ein Lastwiderstand}
+    \label{fig:Ab 19}
+\end{figure}
+
+
+Die Spannungsübersetzung wird für die drei in Teil (\ref{sssec: 3.2.1}) erwähnten Frequenzen dieser neuen Schaltung berechnet und gemessen. Anschließend werden die Ergebnisse miteinander verglichen.
+
+\textbf{Für $f_1$ = 150 Hz:}
+\newline Rechnerisch: 
+\newline Aus den in (\ref{eq:75}) und (\ref{eq:76}) gerechneten Werten von $\underline{a}_{11}(\omega_1)$ und $\underline{a}_{12}(\omega_1)$ und mithilfe der Formel (\ref{eq:24}) lässt sich die Spannungsübersetzung $\underline{g}_u$ berechnen.
+
+\begin{equation}
+g_U = \frac{1}{a_{11} + \frac{a_{12}}{Z_L}} = \frac{1}{0,9598e^{j\cdot9,425^\circ} + \frac{76,5e^{j\cdot18,67^\circ}}{2200~\Omega}} = 1,01e^{j\cdot-9,75^\circ}
+    \label{eq:86}
+\end{equation}
+Messtechnisch:
+\begin{equation}
+g_U = 1,04e^{j\cdot -11,20^\circ}
+    \label{eq:87}
+\end{equation}
+
+\textbf{Für $f_2$ = 550 Hz:}
+\newline Rechnerisch: 
+\newline Aus den in (\ref{eq:78}) und (\ref{eq:79}) gerechneten Werten von $\underline{a}_{11}(\omega_2)$ und $\underline{a}_{12}(\omega_2)$ und mithilfe der Formel (\ref{eq:24}) kann die Spannungsübersetzung $\underline{g}_u$ berechnet werden.
+
+\begin{equation}
+g_U = \frac{1}{a_{11} + \frac{a_{12}}{Z_L}} = \frac{1}{0,6432e^{j\cdot63,613^\circ} + \frac{115,5e^{j\cdot51,1^\circ}}{2200~\Omega}} = 1,44e^{j\cdot-62,67^\circ}
+    \label{eq:88}
+\end{equation}
+Messtechnisch:
+\begin{equation}
+g_U = 1,50e^{j\cdot -62,5^\circ}
+    \label{eq:89}
+\end{equation}
+
+\textbf{Für $f_3$ = 1500 Hz:}
+\newline Rechnerisch: 
+\newline Aus den in (\ref{eq:81}) und (\ref{eq:82}) gerechneten Werten von $\underline{a}_{11}(\omega_3)$ und $\underline{a}_{12}(\omega_3)$ und mithilfe der Formel (\ref{eq:24}) kann die Spannungsübersetzung $\underline{g}_u$ berechnet werden.
+
+\begin{equation}
+g_U = \frac{1}{a_{11} + \frac{a_{12}}{Z_L}} = \frac{1}{4,59e^{j\cdot159,97^\circ} + \frac{255,5e^{j\cdot73,52^\circ}}{2200~\Omega}} = 0,22e^{j\cdot-158,5^\circ}
+    \label{eq:90}
+\end{equation}
+
+Messtechnisch:
+\begin{equation}
+g_U = 0,23e^{j\cdot -158,0^\circ}
+    \label{eq:91}
+\end{equation}
+
+In Tabelle [\ref{tab:table 4}] wird die gemessene und die berechnete Spannungsübersetzung ($g_{uL}$) in Bezug
+auf Betrag und Phase verglichen.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline 
+     \multirow{3}{*}{Frequenz (f) / Hz} & \multicolumn{4}{|c|}{Spannungsubersetzung ($g_{uL}$)} \\ \cline{2-5}
+    \cline{2-5} 
+                                & \multicolumn{2}{|c|}{ Betrag $|g_{uL}|$}  &  \multicolumn{2}{|c|}{Phase $\phi/\,^\circ$ } \\
+     \cline{2-5}
+     & Rechnerisch & Messtechnisch & Rechnerisch & Messtechnisch\\
+\hline
+ 150 & 1,01  &  \(1,04\) & \(-9,75\) & \(-11,20\) \\
+ \hline 
+ 550 & 1,44  &  \(1,50\)  & \(-62,67\) & \(-62,50\) \\
+ \hline 
+ 1500 & 0,22 & \(0,23\) & \(-158,5\) & \(-158,0\)  \\
+ \hline
+    \end{tabular}
+    \caption{Vergleich der gemessenen und der berechneten Spannungsübersetzung}
+    \label{tab:table 4}
+\end{table}
+
+\renewcommand{\refname}{Literaturverzeichnis}
+\bibliographystyle{unsrtdin}
+\bibliography{literatur}
+
+\newpage
+\section{Anhang\label{sec:Anhang}}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_01.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_02.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_03.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_04.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_05.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_06.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_07.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_08.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_09.jpg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_10.jpg}
+\end{figure}
+\begin{figure}
+            \centering
+            \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_11.jpg}
+        \end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Handwritten_2025-06-12_115209 1_Page_12.jpg}
+\end{figure}
+\end{document}
+
